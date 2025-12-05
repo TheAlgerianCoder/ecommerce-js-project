@@ -730,6 +730,28 @@ document.addEventListener('DOMContentLoaded', function() {
   if (document.getElementById('product-detail-page')) {
     renderProductDetail();
   }
+
+  // Mobile menu toggle (show/hide nav links on small screens)
+  const mobileMenuBtn = document.querySelector('.mobile-menu-btn');
+  const navLinksEl = document.querySelector('.nav-links');
+  const navContainer = document.querySelector('.nav');
+
+  if (mobileMenuBtn && navLinksEl) {
+    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+    mobileMenuBtn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const isOpen = navLinksEl.classList.toggle('open');
+      mobileMenuBtn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Close menu when clicking outside the nav
+    document.addEventListener('click', function(e) {
+      if (navContainer && !navContainer.contains(e.target) && navLinksEl.classList.contains('open')) {
+        navLinksEl.classList.remove('open');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
+  }
 });
 
 // Debounce utility
